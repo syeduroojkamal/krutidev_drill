@@ -13,6 +13,7 @@
   type View = 'lessons' | 'study' | 'typing' | 'backup'
 
   let appState = $state<AppState>(createEmptyState())
+  let theme = $state<'light' | 'dark'>('light')
   let view = $state<View>('lessons')
   let selectedDeckId = $state('')
   let isLoading = $state(true)
@@ -28,6 +29,13 @@
 
   onMount(() => {
     let mounted = true
+
+    try {
+      theme = localStorage.getItem('krutidev-drill-theme') === 'dark' ? 'dark' : 'light'
+    } catch (error) {
+      errorMessage = getErrorMessage(error)
+    }
+    applyTheme(theme)
 
     void loadAppState()
       .then((loadedState) => {
@@ -54,6 +62,26 @@
 
   function getErrorMessage(error: unknown): string {
     return error instanceof Error ? error.message : 'The requested action could not be completed.'
+  }
+
+  function applyTheme(nextTheme: 'light' | 'dark'): void {
+    document.documentElement.dataset.theme = nextTheme
+    document.querySelector('meta[name="theme-color"]')?.setAttribute(
+      'content',
+      nextTheme === 'dark' ? '#111713' : '#f5f4ef',
+    )
+  }
+
+  function toggleTheme(): void {
+    theme = theme === 'light' ? 'dark' : 'light'
+    applyTheme(theme)
+
+    try {
+      localStorage.setItem('krutidev-drill-theme', theme)
+      errorMessage = ''
+    } catch (error) {
+      errorMessage = `Theme changed, but its preference could not be saved: ${getErrorMessage(error)}`
+    }
   }
 
   async function commitState(nextState: AppState): Promise<void> {
@@ -194,7 +222,27 @@
         <small>Hindi typing, one word at a time</small>
       </span>
     </button>
-    <span class="privacy-chip"><span aria-hidden="true">●</span> Saved on this device</span>
+    <div class="header-actions">
+      <span class="privacy-chip"><span aria-hidden="true">●</span> Saved on this device</span>
+      <button
+        class="theme-toggle"
+        type="button"
+        aria-label={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
+        title={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
+        onclick={toggleTheme}
+      >
+        {#if theme === 'light'}
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.2 15.4A8.5 8.5 0 0 1 8.6 3.8 8.6 8.6 0 1 0 20.2 15.4Z" />
+          </svg>
+        {:else}
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
+          </svg>
+        {/if}
+      </button>
+    </div>
   </header>
 
   <nav class="main-nav" aria-label="Main navigation">
