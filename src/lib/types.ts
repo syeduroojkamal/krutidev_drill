@@ -11,7 +11,7 @@ export interface WordCard {
 export interface DeckDefinition {
   id: string
   title: string
-  row: KeyRow
+  keyRows: readonly KeyRow[] | 'mixed'
   description: string
   cards: readonly WordCard[]
 }

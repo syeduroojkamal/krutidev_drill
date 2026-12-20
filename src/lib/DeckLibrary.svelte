@@ -30,9 +30,9 @@
   <div class="section-heading">
     <div>
       <p class="eyebrow">Your practice library</p>
-      <h1 id="library-title">Choose a row. Build a rhythm.</h1>
+      <h1 id="library-title">Choose a lesson. Build a rhythm.</h1>
       <p class="section-copy">
-        Add a short lesson to your library, then study one Hindi word at a time.
+        Build confidence with focused keyboard rows, then practice everyday words across the keyboard.
       </p>
     </div>
     <span class="count-pill">{activeDecks.length} {activeDecks.length === 1 ? 'lesson' : 'lessons'} added</span>
@@ -71,14 +71,14 @@
     <div class="empty-state">
       <p class="empty-state-mark" aria-hidden="true">क</p>
       <h2>Your library is ready for its first lesson</h2>
-      <p>Add one of the row-based decks below to start practicing.</p>
+      <p>Add one of the starter lessons below to start practicing.</p>
     </div>
   {/if}
 
   <div class="available-heading">
     <div>
       <h2>Ready-to-add lessons</h2>
-      <p>Every word in a lesson can be typed using keys from its named row.</p>
+      <p>Start with row-focused lessons or choose a mixed topic for everyday vocabulary.</p>
     </div>
   </div>
 
