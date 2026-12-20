@@ -4,11 +4,17 @@ import {
   getAutomaticRating,
   getSessionCardIds,
   getTimerBudgetMs,
+  formatKeySequence,
   processKeypress,
   shouldTimeCard,
 } from './input'
 
 describe('review keyboard input', () => {
+  it('shows Windows Alt codes for extended Kruti Dev characters in hints', () => {
+    expect(formatKeySequence('dqÙkk')).toBe('d · q · Alt+0217 · k · k')
+    expect(formatKeySequence('dgk')).toBe('d · g · k')
+  })
+
   it('identifies the expected key without accepting a mistake', () => {
     expect(processKeypress('dgj', 0, 'x')).toEqual({
       kind: 'mistake',

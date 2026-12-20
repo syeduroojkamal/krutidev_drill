@@ -27,6 +27,7 @@
   --green-wash: #eaf0eb;
   --amber: #aa7b37;
   --shadow: 0 18px 48px rgb(37 50 42 / 6%);
+  --canvas: #f5f4ef;
 }
 
 * {
@@ -39,7 +40,7 @@ body {
   margin: 0;
   background:
     radial-gradient(ellipse at 86% 0%, rgb(226 231 220 / 36%), transparent 34rem),
-    #f5f4ef;
+    var(--canvas);
   color: var(--ink);
 }
 
@@ -85,6 +86,40 @@ button:disabled {
   justify-content: space-between;
   gap: 24px;
   border-bottom: 1px solid rgb(38 51 45 / 9%);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.theme-toggle {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--green-dark);
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.theme-toggle:hover {
+  border-color: #bdcfc1;
+  background: var(--green-wash);
+}
+
+.theme-toggle svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.7;
 }
 
 .brand-button {
@@ -905,6 +940,226 @@ h2 {
   border: 0;
 }
 
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  background: #111713;
+  color: #e5ece6;
+  --paper: #171e19;
+  --surface: #202923;
+  --ink: #e5ece6;
+  --muted: #a5b0a7;
+  --line: #39453d;
+  --green: #6fa784;
+  --green-dark: #a5d0b1;
+  --green-wash: #263a2d;
+  --shadow: 0 18px 48px rgb(0 0 0 / 22%);
+  --canvas: #111713;
+}
+
+:root[data-theme="dark"] body {
+  background:
+    radial-gradient(ellipse at 86% 0%, rgb(91 123 99 / 13%), transparent 34rem),
+    var(--canvas);
+}
+
+:root[data-theme="dark"] .site-header,
+:root[data-theme="dark"] .site-footer {
+  border-color: #354038;
+}
+
+:root[data-theme="dark"] .privacy-chip,
+:root[data-theme="dark"] .nav-button,
+:root[data-theme="dark"] .section-copy,
+:root[data-theme="dark"] .eyebrow,
+:root[data-theme="dark"] .available-heading p,
+:root[data-theme="dark"] .deck-card p,
+:root[data-theme="dark"] .card-count,
+:root[data-theme="dark"] .deck-card .deck-progress-counts,
+:root[data-theme="dark"] .word-prompt-caption,
+:root[data-theme="dark"] .field-label,
+:root[data-theme="dark"] .input-instructions,
+:root[data-theme="dark"] .key-hint,
+:root[data-theme="dark"] .review-feedback,
+:root[data-theme="dark"] .space-action,
+:root[data-theme="dark"] .typing-footer,
+:root[data-theme="dark"] .raw-sequence-details,
+:root[data-theme="dark"] .backup-card p,
+:root[data-theme="dark"] .origin-note p,
+:root[data-theme="dark"] .site-footer {
+  color: #a5b0a7;
+}
+
+:root[data-theme="dark"] .privacy-chip span {
+  color: #82b993;
+}
+
+:root[data-theme="dark"] .count-pill,
+:root[data-theme="dark"] .deck-card,
+:root[data-theme="dark"] .all-added-note,
+:root[data-theme="dark"] .origin-note {
+  border-color: #39453d;
+  background: #1b241e;
+  color: #bdc9c0;
+}
+
+:root[data-theme="dark"] .deck-card-active,
+:root[data-theme="dark"] .review-card,
+:root[data-theme="dark"] .typing-workspace,
+:root[data-theme="dark"] .preview-card,
+:root[data-theme="dark"] .backup-card {
+  border-color: #39453d;
+  background: var(--paper);
+}
+
+:root[data-theme="dark"] .deck-card:hover {
+  border-color: #587362;
+}
+
+:root[data-theme="dark"] .nav-button:hover,
+:root[data-theme="dark"] .nav-button-active {
+  border-color: #39453d;
+  background: #202923;
+  color: #b6d9bf;
+}
+
+:root[data-theme="dark"] .nav-button-active {
+  box-shadow: 0 2px 8px rgb(0 0 0 / 18%);
+}
+
+:root[data-theme="dark"] .nav-number,
+:root[data-theme="dark"] .card-count,
+:root[data-theme="dark"] .untimed-note,
+:root[data-theme="dark"] .backup-card-index {
+  color: #89978d;
+}
+
+:root[data-theme="dark"] .button-secondary {
+  border-color: #405246;
+  background: #25352a;
+  color: #b7d8bf;
+}
+
+:root[data-theme="dark"] .button-secondary:hover {
+  border-color: #5b7c65;
+  background: #2b4032;
+}
+
+:root[data-theme="dark"] .button-quiet {
+  color: #a5b0a7;
+}
+
+:root[data-theme="dark"] .button-quiet:hover {
+  background: #27322a;
+  color: #e5ece6;
+}
+
+:root[data-theme="dark"] .button-danger {
+  border-color: #68453e;
+  background: #382723;
+  color: #e5aaa0;
+}
+
+:root[data-theme="dark"] .button-danger:hover:not(:disabled) {
+  border-color: #875a50;
+  background: #492e29;
+}
+
+:root[data-theme="dark"] .empty-state {
+  border-color: #3b4940;
+  background: rgb(32 41 35 / 55%);
+}
+
+:root[data-theme="dark"] .empty-state-mark,
+:root[data-theme="dark"] .origin-note-icon {
+  background: #293a2e;
+  color: #9dc7a8;
+}
+
+:root[data-theme="dark"] .review-progress {
+  border-color: #354038;
+  color: #98a59b;
+}
+
+:root[data-theme="dark"] .timer-badge {
+  border-color: #3b463e;
+  background: #222b24;
+  color: #b1bdb3;
+}
+
+:root[data-theme="dark"] .timer-dot {
+  background: #82a98d;
+}
+
+:root[data-theme="dark"] .word-prompt-text {
+  color: #dce9df;
+}
+
+:root[data-theme="dark"] .review-input,
+:root[data-theme="dark"] .free-typing-input {
+  border-color: #405047;
+  background: #202a23;
+  color: #c3dec9;
+  color-scheme: dark;
+}
+
+:root[data-theme="dark"] .review-input:focus {
+  border-color: #7da88a;
+}
+
+:root[data-theme="dark"] .review-input.has-mistake {
+  border-color: #806b4e;
+  background: #302c23;
+}
+
+:root[data-theme="dark"] .free-typing-input::placeholder {
+  color: #87958b;
+}
+
+:root[data-theme="dark"] .key-hint code,
+:root[data-theme="dark"] .space-action kbd,
+:root[data-theme="dark"] .raw-sequence-details code {
+  border-color: #41483d;
+  background: #252b24;
+  color: #c6d2c8;
+}
+
+:root[data-theme="dark"] .font-preview,
+:root[data-theme="dark"] .unicode-text {
+  background: #222c25;
+  color: #c4dfca;
+}
+
+:root[data-theme="dark"] .raw-sequence-details {
+  border-color: #354038;
+}
+
+:root[data-theme="dark"] .origin-note {
+  background: #1b241e;
+}
+
+:root[data-theme="dark"] .notice-success {
+  border-color: #3a5542;
+  background: #233329;
+  color: #b4d7bc;
+}
+
+:root[data-theme="dark"] .notice-error {
+  border-color: #63443e;
+  background: #352623;
+  color: #e4aaa0;
+}
+
+:root[data-theme="dark"] .theme-toggle {
+  border-color: #39453d;
+  background: #202923;
+  color: #e4c77c;
+}
+
+:root[data-theme="dark"] .theme-toggle:hover {
+  border-color: #667653;
+  background: #2b3527;
+}
+
 @media (max-width: 760px) {
   .app-shell {
     width: min(100% - 28px, 620px);
@@ -916,6 +1171,10 @@ h2 {
 
   .privacy-chip {
     font-size: 0;
+  }
+
+  .header-actions {
+    gap: 11px;
   }
 
   .privacy-chip span {

@@ -2,6 +2,10 @@
 
 A keyboard-first Kruti Dev typing trainer with spaced-repetition flashcards. Study progress stays in this browser; the app has no accounts or application backend.
 
+The starter library includes 30 lessons: focused keyboard-row practice, row-pair practice, and everyday topics such as food, animals, names, and travel. Each lesson starts with 10 words.
+
+Use the sun/moon button in the header to switch between light and dark themes. Your theme choice is saved in this browser.
+
 In a review, type the prompt and press **Space** to save and advance. Mistyped keys remain visible in the input; use Backspace to remove the last key. A clean answer is rated Good automatically; any typing mistake or timer timeout is rated Again. When an Easy card times out, you can finish the word or press Space to skip it; either way the rating is Again.
 
 The typing room shows both the legacy Kruti Dev font rendering and a Unicode Hindi conversion. Unicode conversion uses [`@kovapdf/krutidev-unicode`](https://github.com/KovaPDF/krutidev-unicode), an MIT-licensed Kruti Dev 010 converter; its license notice is included in `dist/licenses/`.

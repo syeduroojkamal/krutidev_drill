@@ -2,6 +2,7 @@
   import { onMount, tick, untrack } from 'svelte'
   import {
     getAutomaticRating,
+    formatKeySequence,
     getSessionCardIds,
     getTimerBudgetMs,
     processKeypress,
@@ -144,9 +145,29 @@
 
     if (event.key.length !== 1 || event.ctrlKey || event.metaKey || event.altKey) return
     event.preventDefault()
+    handleCharacter(event.key)
+  }
+
+  function handleNativeInput(event: Event): void {
+    const input = event.currentTarget as HTMLInputElement
+    const inserted = input.value.startsWith(typed) ? input.value.slice(typed.length) : ''
+    input.value = typed
+
+    for (const character of inserted) {
+      handleCharacter(character)
+    }
+  }
+
+  function handleCharacter(character: string): void {
+    if (!currentCard || (complete && character !== 'Backspace') || saving) return
+
+    if (deadline !== null && performance.now() >= deadline && !timeoutHandled) {
+      handleTimeout()
+    }
+
     startTimer()
 
-    const result = processKeypress(currentCard.answer, answerPosition, event.key)
+    const result = processKeypress(currentCard.answer, answerPosition, character)
     if (result.kind === 'ignored') {
       hintVisible = true
       status = 'That word is complete. Use Backspace to correct a mistake.'
@@ -154,7 +175,7 @@
       return
     }
 
-    typed += event.key
+    typed += character
     if (result.kind === 'mistake') {
       typedKeyCorrectness.push(false)
       hintVisible = true
@@ -211,7 +232,7 @@
   }
 
   function showSequence(card: WordCard): string {
-    return [...card.answer].join(' · ')
+    return formatKeySequence(card.answer)
   }
 </script>
 
@@ -251,7 +272,11 @@
         <h2 class="word-prompt-text kruti-font" aria-label={currentCard.word} aria-live="polite">
           {currentCard.answer}
         </h2>
-        <p class="word-prompt-caption">Use the {deck.title.toLowerCase()} keys</p>
+        <p class="word-prompt-caption">
+          {deck.keyRows === 'mixed'
+            ? 'Use the full keyboard for this mixed lesson.'
+            : `Focus: ${deck.keyRows.map((row) => `${row} row`).join(' + ')}.`}
+        </p>
       </div>
 
       <div class="typing-answer">
@@ -261,13 +286,13 @@
           id="review-input"
           class={`review-input kruti-font${mistakeCount > 0 ? ' has-mistake' : ''}`}
           value={typed}
-          readonly
           autocomplete="off"
           autocapitalize="off"
           spellcheck="false"
           aria-describedby="review-instructions review-feedback"
           aria-label={`Type the Kruti Dev key sequence for ${currentCard.word}`}
           onkeydown={handleKeydown}
+          oninput={handleNativeInput}
         />
         <p id="review-instructions" class="input-instructions">
           Type on your physical keyboard. Use Backspace to correct the last key.

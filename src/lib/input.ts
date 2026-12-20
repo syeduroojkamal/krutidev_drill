@@ -6,6 +6,19 @@ export type KeypressResult =
   | { kind: 'mistake'; expected: string; nextPosition: number }
   | { kind: 'ignored' }
 
+export function formatKeySequence(sequence: string): string {
+  return [...sequence]
+    .map((character) => {
+      const codePoint = character.codePointAt(0)
+      if (codePoint !== undefined && codePoint >= 0xa0 && codePoint <= 0xff) {
+        return `Alt+0${codePoint.toString().padStart(3, '0')}`
+      }
+
+      return character
+    })
+    .join(' · ')
+}
+
 export function processKeypress(
   answer: string,
   position: number,
