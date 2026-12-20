@@ -13,12 +13,23 @@ The typing room shows both the legacy Kruti Dev font rendering and a Unicode Hin
 
 ## Run locally
 
+From the project directory, run:
+
+```sh
+cd krutidev_drill/
+export PATH=/tmp/krutidev-node/bin:$PATH
+corepack pnpm install
+corepack pnpm dev
+```
+
+`pnpm install` only needs to be repeated when dependencies change. Vite prints the local URL after the development server starts. Stop it with **Ctrl+C**.
+
+If Node.js 22.12+ and pnpm 12 are already on your `PATH`, you can omit the `export` and `corepack` prefix:
+
 ```sh
 pnpm install
 pnpm dev
 ```
-
-Vite prints the local URL after the development server starts.
 
 ## Quality checks
 
@@ -36,7 +47,11 @@ The Backup tab can delete all local study data, including selected lessons, flas
 
 ## GitHub Pages
 
-The app is a static Vite build. For a project site, build with the repository owner and repository name so Vite prefixes asset URLs correctly:
+The app is deployed automatically to GitHub Pages when changes are pushed to `main`. The workflow runs checks and tests, builds the static site with the repository-specific base path, then publishes `dist/`.
+
+To enable deployment, open the repository's **Settings → Pages**, set the build and deployment source to **GitHub Actions**, and push to `main` (or manually run the **Deploy to GitHub Pages** workflow from the Actions tab). The deployment URL is shown in the workflow run and in the Pages settings.
+
+To make a production build locally, use the repository owner and name so Vite prefixes asset URLs correctly:
 
 ```sh
 GITHUB_PAGES=true GITHUB_REPOSITORY=OWNER/REPOSITORY pnpm build
